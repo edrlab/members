@@ -1,13 +1,13 @@
 ---
 title: Fantasy Alley
-member_url: 
+member_url: https://fantasyalley.app/ 
 geographies: ["Worldwide"]
 based: ["France"]
 ig: []
 services: []
 tags: []
-categories: ["Bookstore"]
-summary: "We are Fantasy Alley, an immersive reading app dedicated to Fantasy books."
+categories: ["Reading app developer", "Bookstore"]
+summary: "Fantasy Alley is a French reading app for imaginative fiction (fantasy, romantasy, science fiction) that turns every page read into game progression: XP, levels, rewards and a dragon companion. It includes a built-in reader and offers ebooks and audiobooks from publishers and independent authors, on iOS, Android and the web."
 active: true
 layout: members
 showReadTime: false
