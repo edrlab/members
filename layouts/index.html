@@ -113,7 +113,7 @@
   {{- /* 6. Member in focus */ -}}
   {{- $cand := where (where $members "featured" true) "summary" "ne" "" }}
   {{- with first 1 (shuffle $cand) }}{{ $m := index . 0 }}
-  <section class="k-section" style="padding-top:0" aria-labelledby="k-focus-h">
+  <section class="k-section" aria-labelledby="k-focus-h">
     <div class="k-wrap">
       <div class="k-focus">
         <div><h2 id="k-focus-h">{{ $.Params.focus.title }}</h2><img class="k-focus__art" src="{{ "images/kit/figure-book.png" | relURL }}" alt="" width="180" style="margin-top:16px"></div>
