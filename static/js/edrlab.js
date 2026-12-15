@@ -263,6 +263,34 @@
       return ok;
     }
 
+    // The site is static: the request is sent by the visitor's own email app.
+    function buildMail() {
+      function val(id) {
+        var el = form.querySelector('#' + id);
+        return (el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value).trim();
+      }
+      var lines = [
+        'Organization name: ' + val('k-org-name'),
+        'Website: ' + val('k-website'),
+        'Country: ' + val('k-country'),
+        'Activity: ' + val('k-activity'),
+        'Size of the organization: ' + val('k-size'),
+        fee.textContent,
+        'Contact name: ' + val('k-contact-name'),
+        'Contact email: ' + val('k-contact-email')
+      ];
+      var message = val('k-message');
+      if (message) lines.push('', 'Message:', message);
+      lines.push('', 'Consent: ' + consent.parentNode.textContent.trim());
+      var body = lines.join('\n');
+      return {
+        body: body,
+        href: 'mailto:' + form.getAttribute('data-email') +
+          '?subject=' + encodeURIComponent('Membership request - ' + val('k-org-name')) +
+          '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))
+      };
+    }
+
     required.forEach(function (el) {
       var eventName = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
       el.addEventListener(eventName, function () { validate(el); });
@@ -280,8 +308,13 @@
         firstInvalid.focus();
         return;
       }
-      form.hidden = true;
-      if (success) success.hidden = false;
+      var mail = buildMail();
+      document.getElementById('k-join-mailto').href = mail.href;
+      document.getElementById('k-join-recap').value = mail.body;
+      // The form stays visible: the page cannot know whether the email was sent.
+      success.hidden = false;
+      success.focus();
+      window.location.href = mail.href;
     });
 
     setFee();

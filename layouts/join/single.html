@@ -99,7 +99,7 @@
           <img src="{{ "images/kit/phone.png" | relURL }}" alt="" width="180" loading="lazy">
         </div>
         <div class="k-join-form">
-          <form id="k-join-form" novalidate>
+          <form id="k-join-form" data-email="{{ .Params.form.email }}" novalidate>
             <div class="k-join-form__grid">
               <div class="k-field"><label for="k-org-name">Organization name *</label><input id="k-org-name" name="org_name" type="text" required data-required><p class="k-err" id="k-org-name-err"></p></div>
               <div class="k-field"><label for="k-website">Website *</label><input id="k-website" name="website" type="url" placeholder="https://" required data-required><p class="k-err" id="k-website-err"></p></div>
@@ -113,10 +113,14 @@
               <div class="k-field k-field--full"><button class="k-btn" type="submit" id="k-submit" disabled>{{ .Params.form.button }}</button></div>
             </div>
           </form>
-          <div class="k-join-confirm" id="k-join-confirm" hidden>
-            <h3>Thank you for your request.</h3>
-            <p>We have recorded your information and the EDRLab team will review it shortly.</p>
-            <p class="k-note">You can also use the <a class="k-link" href="https://www.edrlab.org/contact/" target="_blank" rel="noopener">EDRLab contact page {{ partial "kit/icon.html" "arrow-up-right" }}</a> for urgent questions.</p>
+          <div class="k-join-confirm" id="k-join-confirm" tabindex="-1" hidden>
+            <h3>One last step: send the email</h3>
+            <p>Your email app should open with your request already filled in. Your request only reaches EDRLab once you send that email.</p>
+            <p><a class="k-link" id="k-join-mailto" href="mailto:{{ .Params.form.email }}">Open the email again</a></p>
+            <div class="k-field">
+              <label for="k-join-recap">Nothing opened? Copy this text and send it to {{ .Params.form.email }}</label>
+              <textarea id="k-join-recap" rows="12" readonly></textarea>
+            </div>
           </div>
         </div>
       </div>

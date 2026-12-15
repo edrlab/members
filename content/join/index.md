@@ -50,7 +50,8 @@ form:
   title: Membership request
   lead: The EDRLab team answers within a few working days.
   consent: I agree that EDRLab stores this information to process the membership request.
-  button: Send the membership request
+  button: Prepare the email
+  email: contact@edrlab.org
 faq_link:
   text: Need more details before applying?
   label: Read the FAQ
