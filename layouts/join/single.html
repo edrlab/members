@@ -110,7 +110,7 @@
               <div class="k-field"><label for="k-contact-email">Contact email *</label><input id="k-contact-email" name="contact_email" type="email" required data-required><p class="k-err" id="k-contact-email-err"></p></div>
               <div class="k-field k-field--full"><label for="k-message">Message</label><textarea id="k-message" name="message" rows="5"></textarea></div>
               <div class="k-field k-field--full"><label class="k-check"><input id="k-consent" name="consent" type="checkbox" required data-required> <span>{{ .Params.form.consent }}</span></label><p class="k-err" id="k-consent-err"></p></div>
-              <div class="k-field k-field--full"><button class="k-btn" type="submit" id="k-submit" disabled>{{ .Params.form.button }}</button></div>
+              <div class="k-field k-field--full"><button class="k-btn" type="submit" id="k-submit" disabled style="width: fit-content;">{{ .Params.form.button }}</button></div>
             </div>
           </form>
           <div class="k-join-confirm" id="k-join-confirm" tabindex="-1" hidden>
