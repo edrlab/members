@@ -1,0 +1,10 @@
+{{- define "main" }}
+<div class="k" id="content">
+  {{ partial "kit/hero.html" (dict "title" .Title) }}
+  <section class="k-section">
+    <div class="k-wrap">
+      <div class="k-legal">{{ .Content }}</div>
+    </div>
+  </section>
+</div>
+{{- end }}

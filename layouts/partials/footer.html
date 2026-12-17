@@ -6,6 +6,9 @@
       <li><a href="{{ .url }}" aria-label="{{ .name }}">{{ partial "kit/icon.html" .icon }}</a></li>
       {{- end }}
     </ul>
+    {{- with site.GetPage "/legals" }}
+    <p class="k-footer__legal"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    {{- end }}
   </div>
 </footer>
 <script src="{{ "js/edrlab.js" | relURL }}" defer></script>

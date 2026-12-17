@@ -199,6 +199,13 @@ body>main{display:block;padding:0;margin:0;max-width:none;width:100%}
 .k-note{font-size:14px;color:var(--edr-gray-700);margin-top:12px}
 
 /* ---------- Prose blocks ---------- */
+.k-legal{max-width:760px}
+.k-legal h2{margin:48px 0 12px}
+.k-legal h2:first-child{margin-top:0}
+.k-legal h3{margin:28px 0 8px}
+.k-legal p,.k-legal ul{margin:0 0 16px}
+.k-legal ul{padding-left:20px;list-style:disc}
+.k-legal li{margin:0 0 6px}
 .k-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px}
 .k-cols p{font-size:15.5px;color:var(--edr-gray-700);margin:0}
 .k-callout{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;padding:clamp(24px,4vw,40px);background:var(--edr-sky-subtle);border-radius:var(--radius-xl)}
